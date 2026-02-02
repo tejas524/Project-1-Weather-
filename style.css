@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+    font-family:"Poppins";
+    box-sizing:border-box;
+}
+body{
+    height: 100vh;
+    background-color: #212121;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.card{
+    min-height: 15vh;
+    width: 33vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    --angle: 45deg; 
+    background: linear-gradient(var(--angle), oklab(97.5% -0.006 -0.011), oklab(87.5% -0.045 -0.022), oklab(81.5% -0.057 -0.059), oklab(58.8% -0.041 -0.091));
+    border-radius: 30px;
+}
+.search-img{
+    height: 25px;
+    width: 25px;    
+}
+.search-button{
+    border: none;
+    border-radius:25px ;
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    
+}
+#Search-tab::placeholder{
+    padding: 10px;
+}
+#Search-tab{
+    padding: 15px;
+    border-radius: 20px;
+    width: 25vw;
+    border: none;
+    
+}
+.error {
+    padding-top: 30px ;
+    display: none;
+}
+.search{
+    padding-top: 30px;
+    display: flex;
+    align-items: center;
+    height: 50px;
+    gap: 10px;
+}
+.weather{
+    display: flex;
+    flex-direction: column;
+    justify-items: center;
+    align-items:center ;
+
+}
+.weather>img{
+    text-align: center;
+}
+.temp{
+    font-size: 60px;
+    font-weight: 600;
+    color: #fad643;
+    text-shadow: 2px 4px 4px rgba(0, 0, 0, 0.5);
+
+
+}
+.city{
+    font-weight: 400;
+    font-size: 30px;
+    color: white    ;
+    
+}
+.wthr-img{
+    height: 150px;
+}
+.details{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    justify-items: center;
+    align-items: center;
+    padding: 20px;
+    grid-column-gap: 50px;
+}
+.details .hu-icon{
+    height: 75px;
+}
+.wi-icon{
+    height: 50px;
+
+}
+.detail-name{
+    font-size: 18px;
+    font-weight: 500;
+}
+.wthr-img {
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+.weather{
+    display: none;
+}

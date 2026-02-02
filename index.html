@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="card">
+        <div class="Search">
+            <div class="search">
+                <input type="search" name="Search" id="Search-tab" placeholder="Search Your Location" class="Search-tab">
+                <button class="search-button"><img src="assets/search.svg" alt="" class="search-img"></button>
+            </div>
+        </div>
+        <div class="error">
+            <p>Invalid City Name</p>
+        </div>  
+        <div class="weather">
+                <div class="wthr-div">
+                    <img src="Weather-conditions/Sunny.png" alt="" class="wthr-img">
+                </div>
+                <h3 class="temp">22°C</h3>
+                <h2 class="city">New York</h2>
+                <div class="details">
+                    <img src="assets/humidity.svg" alt="" class="hu-icon">
+                    <img src="assets/Wind-Speed.svg" alt="" class="wi-icon">
+                    <p class="humidity">50%</p>
+                    <p class="wind-speed">12 km/hr</p>
+                    <p class="detail-name">Humidity</p>
+                    <p class="detail-name">Wind Speed</p>
+        
+                </div>
+        </div>
+    </div>
+</body> 
+<script>
+    const apikey='c8380d8c3f83f4d2a58cfff40e239b6c'
+    const  apiurl='https://api.openweathermap.org/data/2.5/weather?units=metric&q='
+    
+    let searchbox=document.querySelector('#Search-tab')
+    let searchbtn=document.querySelector('.search-button')
+    let weather_img=document.querySelector('.wthr-img') 
+    
+    async function CheckWeather(city) {
+        const response=await fetch(apiurl + city + `&appid=${apikey}`);
+        if(response.status==404){
+            document.querySelector('.error').style.display='block'
+            document.querySelector('.weather').style.display='none'
+
+        }
+        else{
+            let data=await response.json();
+            console.log(data);
+        
+
+            document.querySelector('.city').textContent=data.name
+        
+            document.querySelector('.wind-speed').textContent=`${data.wind.speed} km/hr`
+            document.querySelector('.humidity').textContent=`${data.main.humidity}%`
+            document.querySelector('.temp').textContent= `${Math.round(data.main.temp)}°C`
+        
+            if( data.main.temp<0||data.weather[0].main==="Snow"){
+                weather_img.src='Weather-conditions/2995006_snow_forecast_snowflake_weather_cold_icon.svg'
+                let img_size=document.querySelector('.wthr-img')
+                img_size.style.height='150px'
+            }
+            else if (data.weather[0].main="Clouds") {
+                weather_img.src='Weather-conditions/clouds.svg'
+                let img_size=document.querySelector('.wthr-img')
+                 img_size.style.height='150px'
+            }
+            else if(data.weather[0].main=Rain){
+                weather_img.src='Weather-conditions/lightning cloud.png'
+                let img_size=document.querySelector('.wthr-img')
+                img_size.style.height='150px'
+            }
+            else if(data.weather[0].main="Rain"){
+                weather_img.src='Weather-conditions/sun with clouds.png'
+                let img_size=document.querySelector('.wthr-img')
+                img_size.style.height='150px'
+            }   
+            document.querySelector('.error').style.display='none'
+            document.querySelector('.weather').style.display='block'
+        }
+
+    }
+    searchbtn.addEventListener('click',()=>{
+            CheckWeather(searchbox.value);
+    })
+    
+
+    
+
+</script>
+</html>
